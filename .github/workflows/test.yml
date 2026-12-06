@@ -1,0 +1,24 @@
+# Guards every push and pull request against a broken build: the unit tests, the linter, and the
+# seeded break tests. All three are deterministic — the fuzzers run a fixed case count from a fixed
+# seed (tools/fuzz.mjs, tools/fuzz-tools.mjs), so they fail only on a real regression, never by
+# luck. A check that goes red at random teaches people to ignore red, so there is nothing here that
+# can. The project has no runtime dependencies; `npm ci` is only for eslint and friends.
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run fuzz
