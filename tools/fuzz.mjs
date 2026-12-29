@@ -86,3 +86,5 @@ for (const p of cases) {
 }
 console.log(`${cases.length} cases: ${ok} built, ${refused} refused with a message, ${problems.size} problem kinds`);
 for (const [k, list] of problems) console.log(`- ${k}  (${list.length}×, e.g. ${list.slice(0, 4).join(", ")})`);
+// Refusals with a message are fine; anything else is a bug and fails the run (and the CI check).
+process.exitCode = [...problems.keys()].some((k) => !k.startsWith("REFUSED")) ? 1 : 0;
