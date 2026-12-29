@@ -95,6 +95,9 @@ details[open] > summary { margin-bottom: 8px; }
 }
 .field select { grid-column: 2; }
 .field input[type="text"] { grid-column: 1 / -1; }
+.preset-label { grid-column: 1 / -1; font-size: 0.92rem; }
+.preset-buttons { grid-column: 1 / -1; display: flex; gap: 6px; }
+.preset-buttons button { flex: 1; }
 .field .help { grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); }
 .field.check { grid-template-columns: auto 1fr; }
 

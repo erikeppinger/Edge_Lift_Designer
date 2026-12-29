@@ -1,4 +1,4 @@
-import { FINGERS, key as handKey, sideOf, otherHand } from "./hand.js";
+import { FINGERS, SIDES, key as handKey, sideOf, otherHand, presetValues } from "./hand.js";
 import { DEFAULTS } from "./frame.js";
 import { buildModel, printSettings } from "./model.js";
 import { stl, threeMfPrusa, threeMfBambu, threeMfOrca } from "./export.js";
@@ -25,6 +25,9 @@ const GROUPS = [
       help: "P1: knuckle to middle joint. Width: the finger at its end joint. Knuckle: offset from the middle finger's knuckle. Tap i for how to measure each, or measure from a photo." },
     { key: "fingersL", type: "fingers", side: "L", title: "Left hand", photo: true, showIf: (p) => p.hands === 2 || p.hand === "left",
       help: "Same measurements for the left hand." },
+    { key: "handPreset", type: "presets", label: "Fill in a typical hand",
+      options: [["average", "average"], ["men", "men"], ["women", "women"]],
+      help: "Published averages for P1 and finger width, for the hand(s) shown above; knuckle offsets stay. Average (the default) is midway between men and women. P1 from hand X-rays of 384 adults (Santoso et al. 2026), widths from the 1988 US Army hand survey (Greiner 1991). Your own measurements fit better." },
     { key: "unlevel", label: "Unlevel edge (height per finger)", type: "check" },
     { key: "stepScale", label: "Step strength", unit: "× P1 difference", min: 0, max: 1.5, step: 0.05, showIf: (p) => p.unlevel,
       help: "1 = the full length difference becomes edge height." },
@@ -158,6 +161,10 @@ function buildControls(root, photo) {
             else inp.value = params[inp.dataset.key];
           });
         }
+      } else if (f.type === "presets") {
+        row.innerHTML = `<span class="preset-label">${f.label}</span><span class="preset-buttons">${
+          f.options.map(([v, t]) => `<button type="button" class="secondary" data-preset="${v}">${t}</button>`).join("")}</span>`;
+        for (const b of row.querySelectorAll("button")) b.addEventListener("click", () => applyPreset(b.dataset.preset));
       } else if (f.type === "select") {
         row.innerHTML = `<label for="${id}">${f.label}</label><select id="${id}"></select>`;
         const sel = row.querySelector("select");
@@ -224,6 +231,16 @@ function syncControls() {
       else if (document.activeElement !== el) el.value = String(params[key]);
     }
   }
+}
+
+// Fills P1 and finger width from a published preset for the hand(s) on show; knuckle offsets stay.
+function applyPreset(name) {
+  const sides = params.hands === 2 ? SIDES : [sideOf(params.hand)];
+  const vals = Object.assign({}, ...sides.map((s) => presetValues(name, s)));
+  for (const k of Object.keys(vals)) if (k.startsWith("k")) delete vals[k];
+  params = { ...params, ...vals };
+  syncControls();
+  refresh();
 }
 
 function set(key, value) {

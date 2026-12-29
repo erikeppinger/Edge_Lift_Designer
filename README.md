@@ -90,6 +90,12 @@ more evenly is still thin, so treat it as a training option, not a proven fix.
 - Talon grip default shape: Erik Eppinger's
   [Talon Grip – Lumbrical Trainer](https://www.printables.com/model/1391706-talon-grip-lumbrical-trainer) (2025, on Printables), ⌀100.8 × 79.9 mm with a
   32.5 mm shoulder radius.
+- Default hand and the men/women presets (until you measure your own): P1 lengths from Santoso,
+  Mustamsir & Huwae (2026), J Musculoskelet Surg Res 10(4):402-409 (hand X-rays of 384 adults);
+  finger widths at the end joint from the 1988 US Army hand survey (Greiner 1991,
+  NATICK/TR-92/011), as tabulated in McLain's 2010 University of Nebraska thesis. The default is
+  midway between the men's and women's means; sources and notes sit beside the values in
+  `js/hand.js`.
 - Hand detection: [MediaPipe](https://github.com/google-ai-edge/mediapipe) tasks-vision and Hand
   Landmarker model (Apache-2.0), vendored in `vendor/mediapipe`.
 

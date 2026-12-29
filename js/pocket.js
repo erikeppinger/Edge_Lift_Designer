@@ -26,7 +26,7 @@ import { applyLabel, cleanLabelText } from "./label.js";
 export const POCKET_DEFAULTS = {
   fingerSet: "middle+ring", // which fingers the pocket is for (the width follows it)
   hand: "right",
-  pocketWidth: 41.5, // inside width across the fingers
+  pocketWidth: 38.5, // inside width across the fingers: fitWidth of the default hand, middle + ring
   fitClear: 1.5, // room each side when the width is fitted to measured fingers
   pocketHeight: 22, // inside height along the pull: room for the finger's thickness
   pocketCorner: 8, // corner radius of the pocket
